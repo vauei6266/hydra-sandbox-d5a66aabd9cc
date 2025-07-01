@@ -94,6 +94,7 @@ components:
         - sigv4auth
     processor:
         - attributes
+        - clusterurl
         - cumulativetodelta
         - datadogsemantics
         - deltatocumulative
