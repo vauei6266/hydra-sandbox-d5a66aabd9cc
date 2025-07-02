@@ -1,37 +1,37 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package clusterurlprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor"
+package spansanitizeprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor"
 
 import (
 	"context"
 
-	clusterurl "github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor/internal/clusterurl"
+	clusterurl "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor/internal/clusterurl"
 	"go.opentelemetry.io/collector/pdata/ptrace"
 	"go.opentelemetry.io/collector/processor"
 	"go.uber.org/zap"
 )
 
-type clusterURLSpansProcessor struct {
+type spanSanitizeProcessor struct {
 	config     Config
 	logger     *zap.Logger
 	classifier *clusterurl.ClusterUrlClassifier
 }
 
-func newClusterURLSpansProcessor(set processor.Settings, cfg *Config, classifier *clusterurl.ClusterUrlClassifier) (*clusterURLSpansProcessor, error) {
-	cusp := &clusterURLSpansProcessor{
+func newSpanSanitizeProcessor(set processor.Settings, cfg *Config, classifier *clusterurl.ClusterUrlClassifier) (*spanSanitizeProcessor, error) {
+	cusp := &spanSanitizeProcessor{
 		config:     *cfg,
 		logger:     set.Logger,
 		classifier: classifier,
 	}
 
-	cusp.logger.Info("Creating ClusterURLSpansProcessor")
+	cusp.logger.Info("Creating SpanSanitizeProcessor")
 
 	return cusp, nil
 }
 
 // ConsumeTraces implements processor.Traces.
-func (cusp *clusterURLSpansProcessor) processTraces(_ context.Context, td ptrace.Traces) (ptrace.Traces, error) {
+func (cusp *spanSanitizeProcessor) processTraces(_ context.Context, td ptrace.Traces) (ptrace.Traces, error) {
 	for i := 0; i < td.ResourceSpans().Len(); i++ {
 		resourceSpan := td.ResourceSpans().At(i)
 

@@ -7,8 +7,8 @@ import (
 )
 
 var (
-	Type      = component.MustNewType("clusterurl")
-	ScopeName = "otelcol/clusterurl"
+	Type      = component.MustNewType("spansanitize")
+	ScopeName = "otelcol/spansanitize"
 )
 
 const (

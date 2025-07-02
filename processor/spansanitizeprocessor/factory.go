@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package clusterurlprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor"
+package spansanitizeprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor"
 
 import (
 	"context"
@@ -11,13 +11,13 @@ import (
 	"go.opentelemetry.io/collector/processor"
 	"go.opentelemetry.io/collector/processor/processorhelper"
 
-	clusterurl "github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor/internal/clusterurl"
-	"github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor/internal/metadata"
+	clusterurl "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor/internal/clusterurl"
+	"github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor/internal/metadata"
 )
 
 var processorCapabilities = consumer.Capabilities{MutatesData: true}
 
-// NewFactory returns a new factory for the ClusterUrl processor.
+// NewFactory returns a new factory for the SpanSanitize processor.
 func NewFactory() processor.Factory {
 	return processor.NewFactory(
 		metadata.Type,
@@ -41,7 +41,7 @@ func createTracesProcessor(
 		return nil, err
 	}
 
-	cusp, err := newClusterURLSpansProcessor(set, cfg, classifier)
+	cusp, err := newSpanSanitizeProcessor(set, cfg, classifier)
 	if err != nil {
 		return nil, err
 	}

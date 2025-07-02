@@ -1,7 +1,7 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-package clusterurlprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/clusterurlprocessor"
+package spansanitizeprocessor // import "github.com/open-telemetry/opentelemetry-collector-contrib/processor/spansanitizeprocessor"
 
 import "go.opentelemetry.io/collector/confmap/xconfmap"
 
