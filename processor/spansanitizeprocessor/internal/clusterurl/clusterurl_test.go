@@ -42,8 +42,64 @@ func TestClusterURL(t *testing.T) {
 	assert.Equal(t, "PATCH /user_space/", csf.ClusterURL("PATCH /user_space/"))
 	assert.Equal(t, "TRACE /user_space/", csf.ClusterURL("TRACE /user_space/"))
 	assert.Equal(t, "CONNECT /user_space/", csf.ClusterURL("CONNECT /user_space/"))
-	assert.Equal(t, "/attach", csf.ClusterURL("/attach&session_id=ddfsdsf&track_id=sjdklnfldsn"))
+	assert.Equal(t, "/attach", csf.ClusterURL("/attach?session_id=ddfsdsf&track_id=sjdklnfldsn"))
 	assert.Equal(t, "/attach", csf.ClusterURL("/attach#section-1"))
 	assert.Equal(t, "HTTP GET", csf.ClusterURL("HTTP GET"))
 	assert.Equal(t, "TCP CONNECT", csf.ClusterURL("TCP CONNECT"))
+}
+
+func BenchmarkClusterURLWithCache(b *testing.B) {
+	cfg := DefaultConfig()
+	cfg.CacheSize = 1000
+	csf, err := NewClusterUrlClassifier(cfg)
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	// Test cases representing different scenarios
+	testCases := []string{
+		"/users/fdklsd/j4elk/23993/job/2",
+		"/v1/products/22",
+		"/products/1/org/3",
+		"/attach?session_id=ddfsdsf&track_id=sjdklnfldsn",
+		"GET /user_space/",
+		"/api/hello.world",
+		"123/ljgdflgjf",
+		"",
+	}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		for _, testCase := range testCases {
+			_ = csf.ClusterURL(testCase)
+		}
+	}
+}
+
+func BenchmarkClusterURLWithoutCache(b *testing.B) {
+	cfg := DefaultConfig()
+	cfg.CacheSize = 1
+	csf, err := NewClusterUrlClassifier(cfg)
+	if err != nil {
+		b.Fatal(err)
+	}
+
+	// Test cases representing different scenarios
+	testCases := []string{
+		"/users/fdklsd/j4elk/23993/job/2",
+		"/v1/products/22",
+		"/products/1/org/3",
+		"/attach?session_id=ddfsdsf&track_id=sjdklnfldsn",
+		"GET /user_space/",
+		"/api/hello.world",
+		"123/ljgdflgjf",
+		"",
+	}
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		for _, testCase := range testCases {
+			_ = csf.ClusterURL(testCase)
+		}
+	}
 }
